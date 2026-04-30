@@ -1,0 +1,267 @@
+﻿..\venv\Scripts\python.exe
+ : Creating test database 
+for alias 'default'...
+At line:1 char:1
++ ..\venv\Scripts\python.e
+xe manage.py test ecommerc
+e_app.tests.test_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (C  
+  reating test d...as '   
+ default'...:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+
+E
+==========================
+==========================
+==================
+ERROR: 
+test_category_creation (ec
+ommerce_app.tests.test_mod
+els.ModelTestCase.test_cat
+egory_creation)
+--------------------------
+--------------------------
+------------------
+Traceback (most recent 
+call last):
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\utils.py", line 
+105, in _execute
+    return 
+self.cursor.execute(sql, 
+params)
+           ~~~~~~~~~~~~~~~
+~~~~^^^^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\sqlite3\base.py"
+, line 359, in execute
+    return 
+super().execute(query, 
+params)
+           ~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: 
+NOT NULL constraint 
+failed: ecommerce_app_prod
+uct.image
+
+The above exception was 
+the direct cause of the 
+following exception:
+
+Traceback (most recent 
+call last):
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\ecomme
+rce_project\ecommerce_app\
+tests\test_models.py", 
+line 11, in setUp
+    self.product = 
+Product.objects.create(
+                   
+~~~~~~~~~~~~~~~~~~~~~~^
+        name='Test 
+Product',
+        
+^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        stock=100
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\manager.py", line 
+87, in manager_method
+    return getattr(self.ge
+t_queryset(), 
+name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~^^^^^^^
+^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\query.py", line 
+669, in create
+    obj.save(force_insert=
+True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\base.py", line 
+874, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=upda
+te_fields,
+        ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\base.py", line 
+966, in save_base
+    updated = 
+self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\base.py", line 
+1169, in _save_table
+    results = 
+self._do_insert(
+        
+cls._base_manager, using, 
+insert_fields, 
+returning_fields, raw
+    )
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\base.py", line 
+1220, in _do_insert
+    return 
+manager._insert(
+           
+~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\manager.py", line 
+87, in manager_method
+    return getattr(self.ge
+t_queryset(), 
+name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~^^^^^^^
+^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\query.py", line 
+1918, in _insert
+    return query.get_compi
+ler(using=using).execute_s
+ql(returning_fields)
+           ~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\models\sql\compiler.py", 
+line 1925, in execute_sql
+    cursor.execute(sql, 
+params)
+    ~~~~~~~~~~~~~~^^^^^^^^
+^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\utils.py", line 
+79, in execute
+    return self._execute_w
+ith_wrappers(
+           ~~~~~~~~~~~~~~~
+~~~~~~~~~~~~^
+        sql, params, 
+many=False, 
+executor=self._execute
+        ^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^
+    )
+    ^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\utils.py", line 
+92, in 
+_execute_with_wrappers
+    return executor(sql, 
+params, many, context)
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\utils.py", line 
+100, in _execute
+    with self.db.wrap_data
+base_errors:
+         ^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\utils.py", line 94, in 
+__exit__
+    raise dj_exc_value.wit
+h_traceback(traceback) 
+from exc_value
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\utils.py", line 
+105, in _execute
+    return 
+self.cursor.execute(sql, 
+params)
+           ~~~~~~~~~~~~~~~
+~~~~^^^^^^^^^^^^^
+  File "C:\Users\hp\Deskto
+p\Innovature\week11\venv\L
+ib\site-packages\django\db
+\backends\sqlite3\base.py"
+, line 359, in execute
+    return 
+super().execute(query, 
+params)
+           ~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^
+django.db.utils.IntegrityE
+rror: NOT NULL constraint 
+failed: ecommerce_app_prod
+uct.image
+
+--------------------------
+--------------------------
+------------------
+Ran 1 test in 1.411s
+
+FAILED (errors=1)
+Destroying test database 
+for alias 'default'...
+
+Found 1 test(s).
+System check identified no issues (0 silenced).
