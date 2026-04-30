@@ -19,13 +19,33 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = ['id', 'image', 'thumbnail', 'created_at']
 
 class ProductSerializer(serializers.ModelSerializer):
-    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
+    category = serializers.CharField()
     price = serializers.DecimalField(max_digits=10, decimal_places=2, min_value=0)
     images = ProductImageSerializer(many=True, read_only=True)
     
     class Meta:
         model = Product
         fields = ['id', 'name', 'price', 'category', 'description', 'stock', 'images']
+
+    def _get_or_create_category(self, category_data):
+        if isinstance(category_data, int) or (isinstance(category_data, str) and category_data.isdigit()):
+            try:
+                return Category.objects.get(id=int(category_data))
+            except Category.DoesNotExist:
+                pass
+        category, _ = Category.objects.get_or_create(name=str(category_data))
+        return category
+
+    def create(self, validated_data):
+        category_data = validated_data.pop('category')
+        validated_data['category'] = self._get_or_create_category(category_data)
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        if 'category' in validated_data:
+            category_data = validated_data.pop('category')
+            validated_data['category'] = self._get_or_create_category(category_data)
+        return super().update(instance, validated_data)
 
     def to_representation(self, instance):
         representation = super().to_representation(instance)
